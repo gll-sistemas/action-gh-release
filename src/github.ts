@@ -302,9 +302,9 @@ export const release = async (
       } catch (error) {
         // presume a race with competing metrix runs
         console.log(
-          `⚠️ GitHub release failed with status: ${
-            error.status
-          }\n${JSON.stringify(error.response.data.errors)}\nretrying... (${
+          `⚠️ GitHub release failed with status: ${error.status}\n${
+            error.message
+          }\n${JSON.stringify(error.response?.data?.errors)}\nretrying... (${
             maxRetries - 1
           } retries remaining)`
         );
